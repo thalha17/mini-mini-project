@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Aid Guide - Emergency Medical Help</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>
+                <span>🏥</span>
+                First Aid Guide
+            </h1>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center;">
+                
+                <select id="lang-switcher" class="lang-switcher" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                </select>
+                
+                <button id="emergencyBtn" class="emergency-btn" onclick="showEmergencyNumbers()">
+                    📞 Emergency Numbers
+                </button>
+                <button id="askAIBtn" class="emergency-btn" style="background: var(--success-color); color: white;" onclick="toggleChat()">
+                    💬 Ask AI
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-container">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search for first aid procedures..." onkeyup="searchEmergencies()">
+        </div>
+
+        <div class="categories" id="categoriesContainer">
+            </div>
+
+        <div class="emergency-cards" id="emergencyCards">
+            </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modalContent">
+                </div>
+        </div>
+    </div>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <h3 id="chatHeaderTitle">🤖 First Aid Assistant</h3>
+            <button class="chat-close" onclick="toggleChat()">&times;</button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+        <div class="chat-message bot">
+            Hello! I'm your First Aid Assistant. I can help you with emergency procedures, symptoms, and first aid guidance. What would you like to know?
+        </div>
+        <div class="quick-questions">
+            <div class="quick-question" onclick="askQuestion('How to perform CPR?')">CPR steps</div>
+            <div class="quick-question" onclick="askQuestion('What to do for burns?')">Burns treatment</div>
+            <div class="quick-question" onclick="askQuestion('Heart attack signs')">Heart attack</div>
+            <div class="quick-question" onclick="askQuestion('Choking emergency')">Choking help</div>
+        </div>
+    </div>
+    <div class="chat-input-container">
+        <div class="chat-input-wrapper">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask about first aid..." onkeypress="handleChatKeypress(event)">
+            <button class="chat-send" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+</div>
+</body>
+<script src="./js/script.js"></script>
+</html>
