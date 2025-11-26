@@ -3548,7 +3548,7 @@
             
             // Create a video map once
 const videoMap = {
-    1: "./videos/cpr.mp4",
+    1: "./videos/CPR.mp4",
     2: "./videos/choking.mp4",
     3: "./videos/severe bleeding.mp4",
     5: "./videos/fractures.mp4",
